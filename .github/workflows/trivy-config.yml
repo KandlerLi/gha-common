@@ -41,6 +41,9 @@ jobs:
           exit-code: "1"
           trivyignores: ${{ inputs.trivyignores }}
 
-      - name: Publish findings to job summary
+      # Also in the log: the summary is only visible signed in, the log is readable through the API.
+      - name: Publish findings to job summary and log
         if: always()
-        run: cat trivy-config-report.txt >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          cat trivy-config-report.txt >> "$GITHUB_STEP_SUMMARY"
+          cat trivy-config-report.txt
