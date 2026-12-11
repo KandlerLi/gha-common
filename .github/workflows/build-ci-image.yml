@@ -41,7 +41,7 @@ jobs:
       - name: Determine image tag
         id: tag
         run: |
-          push="ghcr.io/kandlerli/${{ github.event.repository.name }}-ci:$(git -C gha-common rev-parse --short=12 HEAD:ci)-$(date -u +%G-w%V)"
+          push="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${{ github.event.repository.name }}-ci:$(git -C gha-common rev-parse --short=12 HEAD:ci)-$(date -u +%G-w%V)"
           echo "push=${push}" >> "$GITHUB_OUTPUT"
           echo "image=${push}" >> "$GITHUB_OUTPUT"
 

@@ -108,7 +108,7 @@ Terraform plus the handful of extra tools every caller's workflows need
 (`awscli`, `git`, `python3`, `unzip`), pinned so a routine CI run never
 picks up a surprise toolchain change. Built by `build-ci-image.yml`'s
 own `build-image` job, which both reusable workflows below call, as
-`ghcr.io/kandlerli/<calling-repo-name>-ci:<ci tree hash>-<ISO week>`.
+`ghcr.io/<calling-repo-owner, lowercase>/<calling-repo-name>-ci:<ci tree hash>-<ISO week>`.
 The job checks out this repo (just for `ci/`) at `job.workflow_sha`, the
 commit of the workflow file itself, so `ci/` always matches the tag the
 caller pins (until v1.1.0 it was a hardcoded `v0.0.7`, so later `ci/`
